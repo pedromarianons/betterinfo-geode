@@ -218,7 +218,7 @@ void LevelBrowserEndLayer::loadLevelsFailed(const char* test, int){
     //lists overload
     loadLevelsFailed(test);
 }
-void LevelBrowserEndLayer::setupPageInfo(gd::string, const char*){
+void LevelBrowserEndLayer::setupPageInfo(std::string, const char*){
     
 }
 

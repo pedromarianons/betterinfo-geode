@@ -96,7 +96,7 @@ void ServerUtils::storeUserNames(std::string_view userData) {
         int userID = BetterInfo::stoi(info[0]);
         int accountID = BetterInfo::stoi(info[2]);
 
-        if(userID > 0) GLM->storeUserName(userID, accountID, gd::string(info[1].data(), info[1].size()));
+        if(userID > 0) GLM->storeUserName(userID, accountID, std::string(info[1].data(), info[1].size()));
     }
 }
 
@@ -136,7 +136,7 @@ CCArray* cacheSearchResult(const std::string& key, const std::vector<Ref<T>>& le
         levelArray->addObject(level);
     }
 
-    if(key.length() < 255) GLM->storeSearchResult(levelArray, gd::string(pageData.data(), pageData.size()), key.c_str());
+    if(key.length() < 255) GLM->storeSearchResult(levelArray, std::string(pageData.data(), pageData.size()), key.c_str());
     else s_cache[key] = levelArray;
 
     return levelArray;
@@ -243,7 +243,7 @@ void ServerUtils::getOnlineLevels(GJSearchObject* searchObject, std::function<vo
             std::string_view songData = parsed.m_parts[2];
             std::string_view pageData = parsed.m_parts[3];
 
-            MusicDownloadManager::sharedState()->createSongsInfo(gd::string(songData.data(), songData.size()), "");
+            MusicDownloadManager::sharedState()->createSongsInfo(std::string(songData.data(), songData.size()), "");
             ServerUtils::storeUserNames(userData);
 
             *levels = asp::iter::split(levelData, '|').map([](auto currentLevel) {

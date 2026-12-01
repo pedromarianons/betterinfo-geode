@@ -128,7 +128,7 @@ void BetterInfoStats::establishListFolders() {
         list->m_folder = this->getListFolder(list);
     }
     
-    for(auto [key, list] : CCDictionaryExt<gd::string, GJLevelList*>(GameLevelManager::sharedState()->m_favoriteLists)) {
+    for(auto [key, list] : CCDictionaryExt<std::string, GJLevelList*>(GameLevelManager::sharedState()->m_favoriteLists)) {
         list->m_folder = this->getListFolder(list);
     }
 }
