@@ -34,7 +34,7 @@ class BI_DLL $modify(MenuLayer) {
         // clean up cache.json v1 (not used anymore)
         async::spawn([] -> arc::Future<void> {
             std::error_code ec;
-            std::filesystem::remove(Mod::get()->getSaveDir() / "cache.json", ec);
+            std::filesystem::remove((Mod::get()->getSaveDir() / "cache.json").native(), ec);
             if(ec) {
                 log::warn("Failed to delete cache.json: {}", ec.message());
             }

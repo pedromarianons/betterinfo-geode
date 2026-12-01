@@ -13,7 +13,7 @@ bool BetterInfoStats::init(){
     this->migrateSaveData();
     this->setup();
 
-    if(std::filesystem::exists(Mod::get()->getSaveDir() / "stats_diffs.json")) {
+    if(std::filesystem::exists((Mod::get()->getSaveDir() / "stats_diffs.json").native())) {
         m_diffJson = utils::file::readJson(Mod::get()->getSaveDir() / "stats_diffs.json").unwrapOrDefault();
     }
     this->importJsonData();
@@ -47,8 +47,10 @@ void BetterInfoStats::importJsonData() {
 }
 
 void BetterInfoStats::save() {
-    m_saved = false;
-    GManager::save();
+    if (!GManager::save(false)) {
+        log::error("Failed to save BetterInfo stats");
+        return;
+    }
 
     m_diffJson.clear();
     
@@ -68,10 +70,10 @@ void BetterInfoStats::migrateSaveData() {
     auto oldPath = dirs::getSaveDir() / "CCBetterInfoStats.dat";
     auto newPath = dirs::getSaveDir() / std::string(this->m_fileName); //it would be better to utilize Mod::get()->getSaveDir, however that can result in future issues
 
-    if(std::filesystem::exists(oldPath) && !std::filesystem::exists(newPath)) {
+    if(std::filesystem::exists(oldPath.native()) && !std::filesystem::exists(newPath.native())) {
         log::info("CCBetterInfoStats exists in main GD folder but not in mod folder, migrating");
         std::error_code ec;
-        std::filesystem::rename(oldPath, newPath, ec);
+        std::filesystem::rename(oldPath.native(), newPath.native(), ec);
         if(ec) {
             log::error("Failed to migrate CCBetterInfoStats: {}", ec.message());
         }
