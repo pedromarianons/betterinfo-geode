@@ -45,7 +45,7 @@ class BI_DLL $modify(BILevelCell, LevelCell) {
         float descDelimiter = 1;
         if(descLength > 140) descLength = 140;
         if(descLength > 70) descDelimiter = ((((140 - descLength) / 140) * 0.3f) + 0.7f);
-        auto description = TextArea::create(descText, "chatFont.fnt", 1, 295 / descDelimiter, {0.5f,0.5f}, 20, false);
+        auto description = TextArea::create(descText, "chatFont.fnt", 1, 295 / descDelimiter, {0.5f,0.5f}, 20, false, 0);
         description->setScale(descDelimiter);
         description->setAnchorPoint({1,1});
         description->setPosition( ( (description->getContentSize() / 2 ) * descDelimiter ) + (CCPoint(340,55) / 2) );
