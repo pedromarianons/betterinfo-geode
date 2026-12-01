@@ -98,7 +98,8 @@ CCMenuItemSpriteExtra* BetterInfo::createSearchButton(cocos2d::CCLayer* parent, 
         "GJ_longBtn04_001.png",
         text,
         scale,
-        icon
+        icon,
+        1.0f
     );
     if(searchTexture->m_icon) {
         auto ogSize = searchTexture->m_icon->getScaledContentSize();
