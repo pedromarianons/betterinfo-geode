@@ -1,6 +1,5 @@
 #include "ServerUtils.h"
 #include "../utils.hpp"
-#include <km7dev.server_api/include/ServerAPIEvents.hpp>
 
 #include <asp/iter.hpp>
 
@@ -17,16 +16,8 @@ web::WebRequest ServerUtils::getBaseRequest(bool setUserAgent) {
 }
 
 std::string ServerUtils::getBaseURL() {
-    if(Loader::get()->isModLoaded("km7dev.server_api")) {
-        auto url = ServerAPIEvents::getCurrentServer().url;
-        if(!url.empty() && url != "NONE_REGISTERED") {
-            while(url.ends_with("/")) url.pop_back();
-            return url;
-        }
-    }
-
     // The previous executable offsets were specific to GD 2.2081.
-    // Use the official server unless Server API explicitly provides another.
+    // This experimental build only supports the official server.
     return "https://www.boomlings.com/database";
 }
 
