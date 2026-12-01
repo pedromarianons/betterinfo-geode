@@ -2,7 +2,7 @@
 #include "RewardCell.h"
 #include "../../hooks/GJRewardItem.h"
 
-using namespace gd;
+
 using namespace cocos2d;
 
 RewardViewLayer* RewardViewLayer::create(CCDictionary* chests, const char* title) {
