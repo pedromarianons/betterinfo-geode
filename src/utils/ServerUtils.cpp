@@ -1,6 +1,6 @@
 #include "ServerUtils.h"
 #include "../utils.hpp"
-#include <km7dev.server_api/include/ServerAPIEvents.hpp>
+#include <km7dev.server_api/ServerAPIEvents.hpp>
 
 #include <asp/iter.hpp>
 
