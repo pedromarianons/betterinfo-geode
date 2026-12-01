@@ -1,11 +1,8 @@
 {
-    "geode": "5.10.1",
+    "geode": "6.1.0",
     "version": "v4.4.11",
     "gd": {
-        "win": "2.2081",
-        "android": "2.2081",
-        "mac": "2.2081",
-        "ios": "2.2081"
+        "win": "2.2091"
     },
     "id": "cvolton.betterinfo",
     "name": "BetterInfo",
@@ -22,9 +19,9 @@
     ],
     "early-load": true,
     "dependencies": {
-        "geode.node-ids": "v1.23.0",
-        "cvolton.misc_bugfixes": "v1.10.0",
-        "cvolton.level-id-api": "v2.0.0",
+        "geode.node-ids": "v1.24.1",
+        "cvolton.misc_bugfixes": "v1.12.0",
+        "cvolton.level-id-api": "v2.1.0",
         "eclipse.eclipse-menu": {
             "version": "v1.8.1",
             "required": false

@@ -25,35 +25,9 @@ std::string ServerUtils::getBaseURL() {
         }
     }
 
-    // The addresses are pointing to "https://www.boomlings.com/database/getGJLevels21.php"
-    // in the main game executable
-    char* originalUrl = nullptr;
-    #ifdef GEODE_IS_WINDOWS
-        static_assert(GEODE_COMP_GD_VERSION == 22081, "Unsupported GD version");
-        originalUrl = (char*)(base::get() + 0x558b70);
-    #elif defined(GEODE_IS_ARM_MAC)
-        static_assert(GEODE_COMP_GD_VERSION == 22081, "Unsupported GD version");
-        originalUrl = (char*)(base::get() + 0x77d709);
-    #elif defined(GEODE_IS_INTEL_MAC)
-        static_assert(GEODE_COMP_GD_VERSION == 22081, "Unsupported GD version");
-        originalUrl = (char*)(base::get() + 0x868df0);
-    #elif defined(GEODE_IS_ANDROID64)
-        static_assert(GEODE_COMP_GD_VERSION == 22081, "Unsupported GD version");
-        originalUrl = (char*)(base::get() + 0xECCF90);
-    #elif defined(GEODE_IS_ANDROID32)
-        static_assert(GEODE_COMP_GD_VERSION == 22081, "Unsupported GD version");
-        originalUrl = (char*)(base::get() + 0x96C0DB);
-    #elif defined(GEODE_IS_IOS)
-        static_assert(GEODE_COMP_GD_VERSION == 22081, "Unsupported GD version");
-        originalUrl = (char*)(base::get() + 0x6b8cc2);
-    #else
-        static_assert(false, "Unsupported platform");
-    #endif
-
-    std::string ret = originalUrl;
-    if(ret.size() > 34) ret = ret.substr(0, 34);
-
-    return ret;
+    // The previous executable offsets were specific to GD 2.2081.
+    // Use the official server unless Server API explicitly provides another.
+    return "https://www.boomlings.com/database";
 }
 
 std::string ServerUtils::getBasePostString(bool includeAccount) {
