@@ -1,13 +1,13 @@
 #include <Geode/Geode.hpp>
-#include <Geode/modify/GJUserCell.hpp>
+#include <Geode/modify/GJCompactUserCell.hpp>
 
 #include "../utils.hpp"
 
 using namespace geode::prelude;
 
-class BI_DLL $modify(BIGJUserCell, GJUserCell) {
+class BI_DLL $modify(BIGJCompactUserCell, GJCompactUserCell) {
     void loadFromScore(GJUserScore* b) {
-        GJUserCell::loadFromScore(b);
+        GJCompactUserCell::loadFromScore(b);
 
         auto timestamp = typeinfo_cast<CCInteger*>(b->getUserObject("key_64"_spr));
         if(timestamp && timestamp->getValue() > 0) {

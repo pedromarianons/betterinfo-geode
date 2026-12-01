@@ -1,3 +1,4 @@
+#if 0 // GD 2.2091 implements sent requests natively; legacy hooks need a dedicated port.
 #include <Geode/Geode.hpp>
 //#include <Geode/modify/CustomListView.hpp>
 
@@ -176,3 +177,4 @@ class BI_DLL $modify(GJRequestCell) {
 		GJRequestCell::onViewFriendRequest(sender);
 	}
 };
+#endif
