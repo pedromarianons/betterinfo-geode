@@ -7,7 +7,7 @@
     "id": "cvolton.betterinfo",
     "name": "BetterInfo",
     "developer": "Cvolton",
-    "description": "betterinfo geode real (not fake)",
+    "description": "Experimental BetterInfo port for Geometry Dash 2.2091",
     "links": {
         "source": "https://github.com/cvolton/betterinfo-geode"
     },
